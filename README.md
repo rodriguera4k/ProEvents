@@ -1,27 +1,87 @@
-# ProEventsApp
+# 📅 ProEvents
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 12.2.18.
+![Angular](https://img.shields.io/badge/Angular-12-DD0031?logo=angular&logoColor=white)
+![.NET](https://img.shields.io/badge/.NET-5.0-512BD4?logo=dotnet&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
 
-## Development server
+Aplicação full stack para consulta de eventos, com API REST em **ASP.NET Core** e front-end em **Angular**. É um projeto de estudo, ainda em construção.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+## 🛠️ Tecnologias
 
-## Code scaffolding
+| Camada | Tecnologias |
+| --- | --- |
+| Back-end | C#, ASP.NET Core 5, Entity Framework Core 5, Swagger |
+| Front-end | Angular 12, TypeScript, RxJS, Bootstrap 4, ngx-bootstrap, Font Awesome |
+| Banco de dados | SQLite |
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## ✅ O que já funciona
 
-## Build
+- Listagem de eventos e busca por id na API, com dados do SQLite
+- Banco versionado com migrations do Entity Framework
+- Tela em Angular que consome a API e lista o local de cada evento
+- Documentação da API com Swagger
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## 🚧 Próximos passos
 
-## Running unit tests
+- Implementar criação, edição e exclusão de eventos (as rotas existem, mas ainda não gravam no banco)
+- Desenvolver a tela de palestrantes
+- Configurar as rotas do front-end
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## 📁 Estrutura
 
-## Running end-to-end tests
+```text
+ProEvents/
+├── Back/src/ProEventos.API/   # API REST
+│   ├── Controllers/           # Endpoints
+│   ├── Data/                  # DataContext e migrations
+│   └── Models/                # Entidade Evento
+└── Front/ProEvents-App/       # Aplicação Angular
+    └── src/app/
+        ├── eventos/
+        └── palestrantes/
+```
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+## ▶️ Como executar
 
-## Further help
+### Back-end
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+Requer o [SDK do .NET 5](https://dotnet.microsoft.com/download/dotnet/5.0) (versão 5.0.408, definida no `global.json`).
+
+```bash
+cd Back/src/ProEventos.API
+dotnet run
+```
+
+A API sobe em `https://localhost:5001`, e o Swagger fica em `https://localhost:5001/swagger`.
+
+Se o navegador recusar o certificado local, execute `dotnet dev-certs https --trust`.
+
+### Front-end
+
+Com a API em execução, abra outro terminal:
+
+```bash
+cd Front/ProEvents-App
+npm install --legacy-peer-deps
+npm start
+```
+
+A aplicação abre em `http://localhost:4200`.
+
+> O `--legacy-peer-deps` é necessário porque o `ngx-bootstrap` 11 pede uma versão mais nova do Angular.
+>
+> No Node.js 17 ou superior, defina `NODE_OPTIONS=--openssl-legacy-provider` antes do `npm start`.
+
+## 🔗 Endpoints
+
+| Método | Rota | Situação |
+| --- | --- | --- |
+| `GET` | `/api/eventos` | Lista todos os eventos |
+| `GET` | `/api/eventos/{id}` | Busca um evento por id |
+| `POST` | `/api/eventos` | Em construção |
+| `PUT` | `/api/eventos/{id}` | Em construção |
+| `DELETE` | `/api/eventos/{id}` | Em construção |
+
+## 👨‍💻 Autor
+
+**Rodrigo Granzotto** · [GitHub](https://github.com/rodriguera4k) · [LinkedIn](https://www.linkedin.com/in/rodrigo-granzotto-0a6abb216/)
